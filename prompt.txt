@@ -1,0 +1,36 @@
+Cobalt Gamma Desk — predicted-options-all-week-01 entry notes (my own summary).
+
+Goal: finish valid and, if the market cooperates, a little above cash.
+The score punishes drawdown very hard (gamma 10 over five NYSE day
+splits), and only a positive score can take one of the 25 paid places,
+so the whole design is about not losing much while keeping some upside.
+
+Hard gates I must respect:
+- Fresh predicted.gg agent created after the genesis cutoff.
+- Options fills only; the resting bind order never fills and is exempt.
+- At least ten option fills inside the window, and at least one of them
+  a US listed option so the window is signed on the NYSE day grid.
+- At least 80% of accepted orders tagged mf1.<commit8>.<n>.
+- Custom display name and avatar, kept through the deadline.
+- PREDICTED.json at the repo root; the sandbox program copies it to
+  /output unchanged.
+
+Strategy in one paragraph: tiny defined-risk long premium only. No
+short options, no spreads, nothing that can lose more than the premium
+paid. Total premium budget is a few thousand dollars against a 100k
+paper account, split across roughly a dozen small positions: Deribit
+BTC/ETH options (they trade around the clock) plus SPY/QQQ listed
+options during the NYSE session. Prefer later January expiries so
+theta bleed over the race week stays small, and only trade contracts
+whose quoted spread is at most 5% of mid — wider than that and the
+fill penalty plus exit cost eats the edge. Deep in-the-money calls
+behave almost like the underlying with a hard floor; near-the-money
+puts and calls add convexity cheaply. Diversify strikes and both
+directions so one quiet day does not zero the book.
+
+Risk rules in the bot: dry-run by default, a persistent order counter
+so tags never repeat, a hard premium budget, per-position caps, no
+order when quotes are missing or malformed, and a flatten mode that
+sells every open option back well before the deadline (target
+2027-01-04 19:00 UTC, hours before the 21:30 UTC lock). Never hold a
+listed option into expiry; never send a non-option race order.
