@@ -1,2 +1,3 @@
+# Python bytecode stays out of the entry repo.
 __pycache__/
 *.pyc
