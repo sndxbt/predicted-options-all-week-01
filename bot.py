@@ -28,6 +28,7 @@ mode-600 JSON file and is read at runtime. It is never printed.
 """
 
 import argparse
+# Revision note: basket legs open a few per tick so fills can be verified.
 import json
 import math
 import os
